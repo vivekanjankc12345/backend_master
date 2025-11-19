@@ -5,8 +5,9 @@ dotenv.config();
 
 export const sendEmail = async (to, subject, html) => {
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    const error = new Error("Email credentials missing");
     console.warn("Email not configured — skipping sendEmail");
-    return;
+    return { ok: false, skipped: true, error };
   }
 
   const transporter = nodemailer.createTransport({
@@ -25,7 +26,9 @@ export const sendEmail = async (to, subject, html) => {
       html,
     });
     console.log("📨 Email sent to:", to);
+    return { ok: true };
   } catch (err) {
     console.warn("Email send failed:", err.message);
+    return { ok: false, error: err };
   }
 };

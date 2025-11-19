@@ -12,7 +12,12 @@ Activity.init(
       type: DataTypes.ENUM("note", "call", "meeting", "status_change"),
       defaultValue: "note",
     },
+    subject: { type: DataTypes.STRING, allowNull: true },
     description: { type: DataTypes.TEXT, allowNull: false },
+    scheduledAt: { type: DataTypes.DATE, allowNull: true },
+    durationMinutes: { type: DataTypes.INTEGER, allowNull: true },
+    location: { type: DataTypes.STRING, allowNull: true },
+    outcome: { type: DataTypes.TEXT, allowNull: true },
     createdBy: { type: DataTypes.INTEGER, allowNull: true },
   },
   {

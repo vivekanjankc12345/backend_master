@@ -7,6 +7,8 @@ dotenv.config();
 
 import { connectDB } from "./config/db.js";
 import { sequelize } from "./models/index.js";
+import { ensureEnums } from "./config/ensureEnums.js";
+import { ensureActivitySchema } from "./config/ensureActivitySchema.js";
 
 import authRoutes from "./routers/authRouter.js";
 import userRoutes from "./routers/userRouter.js";
@@ -24,7 +26,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/leads", leadRoutes);
-app.use("/api/activity", activityRoutes);
+app.use("/api/activities", activityRoutes);
 app.use("/api/notifications", notificationRoutes);
 
 app.get("/", (req, res) => {
@@ -34,6 +36,8 @@ app.get("/", (req, res) => {
 // Initialize app (DB + Sequelize Sync)
 export const initApp = async () => {
   await connectDB();                // Connect Postgres
+  await ensureEnums();              // Keep enums aligned with frontend
+  await ensureActivitySchema();     // Add optional activity columns
   await sequelize.sync();           // Sync models
   return app;
 };

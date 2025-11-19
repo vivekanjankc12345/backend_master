@@ -16,6 +16,7 @@ Lead.init(
         "verified",
         "follow_up",
         "converted",
+        "lost",
         "rejected"
       ),
       defaultValue: "pending",
